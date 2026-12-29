@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Resume — Shareen Nishath S | AI ML Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -220,9 +220,64 @@
     }
 
     @media (max-width: 640px) {
-      .sheet { margin: 16px 12px 0; }
-      .sheet-header, .sheet-body { padding: 24px 20px; }
-      .skills-table td:first-child { width: 110px; }
+      body {
+        padding-bottom: calc(32px + env(safe-area-inset-bottom));
+      }
+      .toolbar {
+        padding: 10px 14px;
+        gap: 8px;
+      }
+      .toolbar > .btn {
+        font-size: 12px;
+        padding: 8px 12px;
+      }
+      .toolbar-group {
+        width: 100%;
+        gap: 8px;
+      }
+      .toolbar-group .btn {
+        flex: 1;
+        justify-content: center;
+        font-size: 12px;
+        padding: 9px 10px;
+      }
+      .sheet {
+        margin: 14px 10px 0;
+        border-radius: 14px;
+      }
+      .sheet-header, .sheet-body { padding: 20px 16px; }
+      .sheet-header h1 { font-size: 25px; }
+      .subtitle { font-size: 14px; margin-bottom: 10px; }
+      .contact-bar {
+        flex-direction: column;
+        gap: 4px;
+        font-size: 12px;
+      }
+      .contact-bar .dot { display: none; }
+      .contact-bar a { overflow-wrap: anywhere; }
+      .entry-head {
+        flex-direction: column;
+        gap: 2px;
+      }
+      .skills-table,
+      .skills-table tbody,
+      .skills-table tr,
+      .skills-table td {
+        display: block;
+        width: 100%;
+      }
+      .skills-table tr {
+        margin-bottom: 8px;
+      }
+      .skills-table td:first-child {
+        width: auto;
+        padding: 0 0 2px;
+        font-size: 12.5px;
+      }
+      .skills-table td:last-child {
+        padding: 0;
+        font-size: 12.5px;
+      }
       .cert-grid { grid-template-columns: 1fr; }
     }
 
@@ -290,7 +345,6 @@
       <p class="subtitle">AI ML Engineer</p>
       <div class="contact-bar">
         <span>Triplicane, Chennai</span><span class="dot">|</span>
-        <a href="tel:+919080487411">+91 9080487411</a><span class="dot">|</span>
         <a href="mailto:shareennishath02@gmail.com">shareennishath02@gmail.com</a><span class="dot">|</span>
         <a href="https://www.linkedin.com/in/shareen-nishath-4a4559222/" target="_blank" rel="noreferrer">LinkedIn: Shareen Nishath</a><span class="dot">|</span>
         <a href="https://github.com/shareen-nishath" target="_blank" rel="noreferrer">GitHub: shareen-nishath</a>

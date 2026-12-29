@@ -177,6 +177,7 @@
   const menuToggle = document.getElementById("menuToggle");
   const mobileDrawer = document.getElementById("mobileDrawer");
   const mobileBackdrop = document.getElementById("mobileBackdrop");
+  const drawerClose = document.getElementById("drawerClose");
 
   const setDrawer = (open) => {
     if (!menuToggle || !mobileDrawer || !mobileBackdrop) return;
@@ -194,6 +195,9 @@
       setDrawer(!isOpen);
     });
   }
+  if (drawerClose) {
+    drawerClose.addEventListener("click", () => setDrawer(false));
+  }
   if (mobileBackdrop) {
     mobileBackdrop.addEventListener("click", () => setDrawer(false));
   }
@@ -202,6 +206,9 @@
       a.addEventListener("click", () => setDrawer(false));
     });
   }
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 820) setDrawer(false);
+  });
 
   /* ------------------------------------------------------------------------
      5. Typewriter Role Cycling
