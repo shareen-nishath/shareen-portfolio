@@ -3,112 +3,712 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio of Shareen Nishath — AI & Data Science student and aspiring AI/ML Engineer.">
-  <title>Shareen Nishath | AI & Web Developer</title>
+  <meta name="description" content="Portfolio of Shareen Nishath S — AI & Data Science student and aspiring AI/ML Engineer skilled in Python, Machine Learning, Generative AI, FastAPI, Streamlit, and React.js.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Shareen Nishath S | AI & ML Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#home">SN<span>.</span></a>
-    <nav>
-      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a class="nav-contact" href="#contact">Contact</a>
+  <!-- Scroll progress indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Interactive neural constellation background -->
+  <canvas id="neuralCanvas" aria-hidden="true"></canvas>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="aurora aurora-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#home" aria-label="Shareen Nishath Home">SN<span>.</span></a>
+
+    <nav class="nav-desktop" aria-label="Primary Navigation">
+      <a href="#about" data-nav="about">About</a>
+      <a href="#skills" data-nav="skills">Skills</a>
+      <a href="#projects" data-nav="projects">Projects</a>
+      <a href="#experience" data-nav="experience">Experience</a>
+      <a href="#education" data-nav="education">Education</a>
+      <a class="nav-resume" href="resume.html">Resume ↗</a>
+      <a class="nav-contact" href="#contact" data-nav="contact">Contact</a>
     </nav>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
   </header>
 
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-backdrop" id="mobileBackdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education &amp; Certs</a>
+    <a href="#contact">Contact</a>
+    <a class="button primary drawer-cta" href="resume.html">View Resume ↗</a>
+  </aside>
+
   <main>
+    <!-- Hero Section -->
     <section class="hero section" id="home">
       <div class="hero-copy">
-        <p class="eyebrow">AI & DATA SCIENCE · CHENNAI, INDIA</p>
-        <h1>Hi, I'm <span>Shareen Nishath.</span></h1>
-        <h2>Aspiring AI/ML Engineer<br>with a passion for building useful technology.</h2>
-        <p class="intro">I’m a B.Tech Artificial Intelligence and Data Science student interested in machine learning, data-driven solutions and full-stack web development. I enjoy turning ideas into practical projects and continuously learning new technologies.</p>
-        <div class="actions">
-          <a class="button primary" href="#projects">Explore my work</a>
-          <a class="button secondary" href="mailto:shareennishath02@gmail.com">Contact me</a>
+        <div class="status-pill reveal-hero">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Open to AI/ML Engineer &amp; Full-Stack Opportunities</span>
         </div>
-        <div class="socials">
+
+        <p class="eyebrow reveal-hero">AI &amp; DATA SCIENCE · TRIPLICANE, CHENNAI</p>
+        <h1 class="reveal-hero">Hi, I'm <span class="gradient-text">Shareen Nishath S.</span></h1>
+
+        <h2 class="hero-role reveal-hero">
+          <span class="role-prefix">Aspiring</span>
+          <span class="typewriter" id="typewriter" aria-live="polite">AI &amp; ML Engineer</span><span class="cursor" aria-hidden="true">|</span>
+        </h2>
+
+        <p class="intro reveal-hero">
+          Results-driven B.Tech Artificial Intelligence and Data Science student (expected 2027, 9.0 GPA) with hands-on experience in Python, SQL, Machine Learning, Generative AI, and full-stack web development. I build practical models, deploy them with FastAPI &amp; Streamlit, and craft responsive web experiences.
+        </p>
+
+        <div class="actions reveal-hero">
+          <a class="button primary magnetic" href="#projects">
+            <span>Explore my work</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a class="button secondary magnetic" href="resume.html">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+            <span>View Resume</span>
+          </a>
+          <a class="button ghost magnetic" href="#contact">Contact me</a>
+        </div>
+
+        <div class="socials reveal-hero">
+          <a href="https://github.com/shareen-nishath" target="_blank" rel="noreferrer" aria-label="GitHub profile">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a href="https://www.linkedin.com/in/shareen-nishath-4a4559222/" target="_blank" rel="noreferrer" aria-label="LinkedIn profile">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          <button type="button" class="social-btn" data-copy="shareennishath02@gmail.com" data-label="Email copied!">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            <span>shareennishath02@gmail.com</span>
+          </button>
+          <button type="button" class="social-btn" data-copy="+91 9080487411" data-label="Phone copied!">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>+91 9080487411</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive 3D Tilt Hero Card -->
+      <div class="hero-visual reveal-hero">
+        <div class="floating-chip chip-1" aria-hidden="true">Python · ML</div>
+        <div class="floating-chip chip-2" aria-hidden="true">FastAPI · REST</div>
+        <div class="floating-chip chip-3" aria-hidden="true">React.js</div>
+
+        <div class="hero-card tilt-card spotlight-card" id="heroCard">
+          <div class="orb orb-one" aria-hidden="true"></div>
+          <div class="orb orb-two" aria-hidden="true"></div>
+
+          <div class="card-top">
+            <div class="profile-mark-wrap">
+              <div class="orbit-ring" aria-hidden="true"></div>
+              <div class="profile-mark">SN</div>
+            </div>
+            <div class="live-chip">
+              <span class="mini-dot"></span>
+              <span>B.Tech '27</span>
+            </div>
+          </div>
+
+          <p class="card-label">CURRENT FOCUS</p>
+          <h3>AI · Machine Learning · Full-Stack Web</h3>
+
+          <div class="code-snippet" aria-label="Profile snapshot">
+            <div class="code-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <span class="code-file">profile.py</span>
+            </div>
+            <pre><code><span class="kw">engineer</span> = {
+  <span class="key">"gpa"</span>: <span class="num">9.0</span>,
+  <span class="key">"focus"</span>: [<span class="str">"AI/ML"</span>, <span class="str">"GenAI"</span>],
+  <span class="key">"deploy"</span>: [<span class="str">"FastAPI"</span>, <span class="str">"Streamlit"</span>],
+  <span class="key">"city"</span>: <span class="str">"Chennai, IN"</span>
+}</code></pre>
+          </div>
+
+          <div class="mini-tags">
+            <span>Python</span>
+            <span>SQL</span>
+            <span>Generative AI</span>
+            <span>React</span>
+          </div>
+          <p class="card-note">Turning data and ideas into dependable, user-ready software.</p>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+        <span class="mouse"><span class="wheel"></span></span>
+        <span>Scroll</span>
+      </a>
+    </section>
+
+    <!-- Infinite Tech Marquee -->
+    <div class="marquee-wrap" aria-label="Core technology stack">
+      <div class="marquee-track">
+        <span>Python</span><span class="sep">✦</span>
+        <span>Machine Learning</span><span class="sep">✦</span>
+        <span>Generative AI</span><span class="sep">✦</span>
+        <span>FastAPI</span><span class="sep">✦</span>
+        <span>Streamlit</span><span class="sep">✦</span>
+        <span>React.js</span><span class="sep">✦</span>
+        <span>Tailwind CSS</span><span class="sep">✦</span>
+        <span>Flask</span><span class="sep">✦</span>
+        <span>SQL &amp; MySQL</span><span class="sep">✦</span>
+        <span>Strapi CMS</span><span class="sep">✦</span>
+        <span>JWT Auth</span><span class="sep">✦</span>
+        <span>SQLite</span><span class="sep">✦</span>
+        <span>Data Analytics</span><span class="sep">✦</span>
+        <span>Git &amp; GitHub</span><span class="sep">✦</span>
+        <!-- Duplicate for seamless loop -->
+        <span aria-hidden="true">Python</span><span class="sep" aria-hidden="true">✦</span>
+        <span aria-hidden="true">Machine Learning</span><span class="sep" aria-hidden="true">✦</span>
+        <span aria-hidden="true">Generative AI</span><span class="sep" aria-hidden="true">✦</span>
+        <span aria-hidden="true">FastAPI</span><span class="sep" aria-hidden="true">✦</span>
+        <span aria-hidden="true">Streamlit</span><span class="sep" aria-hidden="true">✦</span>
+        <span aria-hidden="true">React.js</span><span class="sep" aria-hidden="true">✦</span>
+        <span aria-hidden="true">Tailwind CSS</span><span class="sep" aria-hidden="true">✦</span>
+        <span aria-hidden="true">Flask</span><span class="sep" aria-hidden="true">✦</span>
+        <span aria-hidden="true">SQL &amp; MySQL</span><span class="sep" aria-hidden="true">✦</span>
+        <span aria-hidden="true">Strapi CMS</span><span class="sep" aria-hidden="true">✦</span>
+        <span aria-hidden="true">JWT Auth</span><span class="sep" aria-hidden="true">✦</span>
+        <span aria-hidden="true">SQLite</span><span class="sep" aria-hidden="true">✦</span>
+        <span aria-hidden="true">Data Analytics</span><span class="sep" aria-hidden="true">✦</span>
+        <span aria-hidden="true">Git &amp; GitHub</span><span class="sep" aria-hidden="true">✦</span>
+      </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="section about" id="about">
+      <div class="section-heading reveal">
+        <p class="eyebrow">01 · ABOUT ME</p>
+        <h2>Curious mind. <span class="gradient-text">Practical builder.</span></h2>
+      </div>
+
+      <div class="about-bento">
+        <article class="bento-card bento-summary spotlight-card reveal">
+          <p class="large-copy">
+            I’m pursuing a B.Tech in <strong>Artificial Intelligence and Data Science</strong> at Mohamed Sathak A J College of Engineering (MSAJCE), maintaining a <strong>9.0 GPA</strong> while gaining real-world experience through academic builds, internships, and industry training.
+          </p>
+          <p class="sub-copy">
+            My strength sits at the intersection of <strong>machine learning engineering</strong> and <strong>full-stack web development</strong> — training predictive models in Python, exposing them through clean REST APIs with FastAPI or Flask, and delivering intuitive interfaces in Streamlit or React.js.
+          </p>
+        </article>
+
+        <article class="fact-card spotlight-card reveal" data-delay="1">
+          <span class="stat-num" data-count="9.0" data-decimals="1">0.0</span>
+          <p class="stat-label">Current CGPA</p>
+          <small>B.Tech AI &amp; Data Science (2023–2027)</small>
+        </article>
+
+        <article class="fact-card spotlight-card reveal" data-delay="2">
+          <span class="stat-num" data-count="3">0</span>
+          <p class="stat-label">Internships</p>
+          <small>Web Dev, Automation &amp; Digital Marketing</small>
+        </article>
+
+        <article class="fact-card spotlight-card reveal" data-delay="3">
+          <span class="stat-num" data-count="7">0</span>
+          <p class="stat-label">Certifications</p>
+          <small>IBM, Infosys Springboard, MSME, TNSIF &amp; more</small>
+        </article>
+
+        <article class="fact-card spotlight-card reveal" data-delay="4">
+          <span class="stat-num" data-count="88" data-suffix="%">0%</span>
+          <p class="stat-label">HSC Score</p>
+          <small>Adarsh Vidyalaya Mat. Hr. Sec. School</small>
+        </article>
+
+        <article class="bento-card bento-meta spotlight-card reveal" data-delay="2">
+          <div class="meta-block">
+            <span class="meta-title">LANGUAGES SPOKEN</span>
+            <div class="pill-row">
+              <span>English</span>
+              <span>Tamil</span>
+              <span>Urdu</span>
+              <span>Hindi</span>
+            </div>
+          </div>
+          <div class="meta-divider"></div>
+          <div class="meta-block">
+            <span class="meta-title">BASED IN</span>
+            <p class="meta-value">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Triplicane, Chennai, Tamil Nadu
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section" id="skills">
+      <div class="section-heading reveal">
+        <p class="eyebrow">02 · TECHNICAL ARSENAL</p>
+        <h2>Skills &amp; technologies</h2>
+        <p class="section-lead">Filter by domain to explore the languages, AI/ML tools, frameworks, and platforms I work with.</p>
+      </div>
+
+      <div class="filter-bar reveal" role="tablist" aria-label="Filter skills by category">
+        <button class="filter-btn active" role="tab" aria-selected="true" data-skill-filter="all">All</button>
+        <button class="filter-btn" role="tab" aria-selected="false" data-skill-filter="programming">Programming</button>
+        <button class="filter-btn" role="tab" aria-selected="false" data-skill-filter="aiml">AI / ML / Data</button>
+        <button class="filter-btn" role="tab" aria-selected="false" data-skill-filter="frameworks">Frameworks</button>
+        <button class="filter-btn" role="tab" aria-selected="false" data-skill-filter="backend">Backend &amp; APIs</button>
+        <button class="filter-btn" role="tab" aria-selected="false" data-skill-filter="databases">Databases</button>
+        <button class="filter-btn" role="tab" aria-selected="false" data-skill-filter="tools">Tools &amp; Digital</button>
+      </div>
+
+      <div class="skill-grid" id="skillGrid">
+        <article class="skill-card spotlight-card reveal" data-category="programming">
+          <div class="skill-head">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <span class="skill-count">06</span>
+          </div>
+          <h3>Programming</h3>
+          <div class="skill-pills">
+            <span>Python</span><span>SQL</span><span>JavaScript</span><span>Java</span><span>HTML</span><span>CSS</span>
+          </div>
+        </article>
+
+        <article class="skill-card spotlight-card reveal" data-category="aiml" data-delay="1">
+          <div class="skill-head">
+            <div class="icon-badge teal" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M6 10v2a6 6 0 0 0 12 0v-2"/><path d="M12 18v4"/><path d="M8 22h8"/></svg>
+            </div>
+            <span class="skill-count">07</span>
+          </div>
+          <h3>AI / ML / Data</h3>
+          <div class="skill-pills">
+            <span>Machine Learning</span><span>Artificial Intelligence</span><span>Generative AI</span><span>Data Analysis</span><span>Data Analytics</span><span>Data Visualization</span><span>Predictive Modeling</span>
+          </div>
+        </article>
+
+        <article class="skill-card spotlight-card reveal" data-category="frameworks" data-delay="2">
+          <div class="skill-head">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </div>
+            <span class="skill-count">06</span>
+          </div>
+          <h3>Frameworks</h3>
+          <div class="skill-pills">
+            <span>FastAPI</span><span>Streamlit</span><span>Flask</span><span>React.js</span><span>Tailwind CSS</span><span>Axios</span>
+          </div>
+        </article>
+
+        <article class="skill-card spotlight-card reveal" data-category="backend" data-delay="1">
+          <div class="skill-head">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+            </div>
+            <span class="skill-count">03</span>
+          </div>
+          <h3>Backend &amp; APIs</h3>
+          <div class="skill-pills">
+            <span>REST API Integration</span><span>JWT Authentication</span><span>Strapi (Headless CMS)</span>
+          </div>
+        </article>
+
+        <article class="skill-card spotlight-card reveal" data-category="databases" data-delay="2">
+          <div class="skill-head">
+            <div class="icon-badge teal" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            </div>
+            <span class="skill-count">03</span>
+          </div>
+          <h3>Databases</h3>
+          <div class="skill-pills">
+            <span>MySQL</span><span>SQLite</span><span>SQL &amp; Database Management</span>
+          </div>
+        </article>
+
+        <article class="skill-card spotlight-card reveal" data-category="tools" data-delay="3">
+          <div class="skill-head">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <span class="skill-count">06</span>
+          </div>
+          <h3>Tools &amp; Digital</h3>
+          <div class="skill-pills">
+            <span>Git</span><span>GitHub</span><span>PHPMaker</span><span>Google Ads</span><span>SEO</span><span>Content Strategy</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section projects" id="projects">
+      <div class="section-heading reveal">
+        <p class="eyebrow">03 · SELECTED WORK</p>
+        <h2>Projects I've built</h2>
+        <p class="section-lead">End-to-end builds combining machine learning pipelines, API engineering, and clean responsive interfaces.</p>
+      </div>
+
+      <div class="project-grid">
+        <!-- Project 1 -->
+        <article class="project-card featured spotlight-card reveal">
+          <div class="project-preview ml-preview" aria-hidden="true">
+            <div class="preview-header">
+              <span class="preview-dot"></span><span class="preview-dot"></span><span class="preview-dot"></span>
+              <span class="preview-label">POST /api/predict</span>
+            </div>
+            <div class="ml-flow">
+              <div class="ml-node">
+                <small>Streamlit UI</small>
+                <span>Applicant Form</span>
+              </div>
+              <div class="flow-arrow">→</div>
+              <div class="ml-node accent">
+                <small>FastAPI + ML</small>
+                <span>Classifier</span>
+              </div>
+              <div class="flow-arrow">→</div>
+              <div class="ml-node success">
+                <small>Prediction</small>
+                <span>Eligible</span>
+              </div>
+            </div>
+            <div class="meter-row">
+              <span>Inference confidence</span>
+              <span class="meter-val">Real-time REST</span>
+            </div>
+            <div class="meter-bar"><div class="meter-fill"></div></div>
+          </div>
+
+          <div class="project-body">
+            <div class="project-top">
+              <span class="project-number">01 / MACHINE LEARNING</span>
+              <span class="project-badge">Featured</span>
+            </div>
+            <h3>Loan Approval Predictor</h3>
+            <p>AI/ML-based eligibility prediction system in Python. Trains a classification model, serves predictions through a FastAPI REST backend, and delivers real-time results via an interactive Streamlit interface.</p>
+            <div class="tags">
+              <span>Python</span><span>Machine Learning</span><span>FastAPI</span><span>Streamlit</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="button-inline" data-project="loan">Explore case study →</button>
+              <a class="link-subtle" href="https://github.com/shareen-nishath/loan_approval_predictor" target="_blank" rel="noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card spotlight-card reveal" data-delay="1">
+          <div class="project-preview web-preview" aria-hidden="true">
+            <div class="preview-header">
+              <span class="preview-dot"></span><span class="preview-dot"></span><span class="preview-dot"></span>
+              <span class="preview-label">React + Strapi CMS</span>
+            </div>
+            <div class="store-grid">
+              <div class="store-item"><div class="shimmer-box"></div><span class="line-s"></span></div>
+              <div class="store-item"><div class="shimmer-box alt"></div><span class="line-s"></span></div>
+              <div class="store-item"><div class="shimmer-box"></div><span class="line-s"></span></div>
+            </div>
+            <div class="api-strip">
+              <span class="pill-mini">Axios REST</span>
+              <span class="pill-mini teal">JWT Auth</span>
+              <span class="pill-mini">SQLite DB</span>
+            </div>
+          </div>
+
+          <div class="project-body">
+            <div class="project-top">
+              <span class="project-number">02 / FULL-STACK WEB</span>
+              <span class="project-badge teal">Headless CMS</span>
+            </div>
+            <h3>E-Commerce Web Application</h3>
+            <p>Responsive e-commerce web app built with React.js and Tailwind CSS. Integrates Strapi as a headless CMS, Axios for REST API product feeds, JWT user authentication, and SQLite backend storage.</p>
+            <div class="tags">
+              <span>React.js</span><span>Tailwind CSS</span><span>Strapi</span><span>SQLite</span><span>Axios</span><span>JWT</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="button-inline" data-project="ecommerce">Explore case study →</button>
+              <a class="link-subtle" href="https://github.com/shareen-nishath/ecommerce-flask" target="_blank" rel="noreferrer">Related GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section" id="experience">
+      <div class="section-heading reveal">
+        <p class="eyebrow">04 · INTERNSHIP EXPERIENCE</p>
+        <h2>Where I've learned &amp; contributed</h2>
+      </div>
+
+      <div class="timeline" id="timeline">
+        <div class="timeline-rail" aria-hidden="true">
+          <div class="timeline-progress" id="timelineProgress"></div>
+        </div>
+
+        <article class="timeline-item reveal">
+          <div class="timeline-date">JULY 2025</div>
+          <div class="timeline-card spotlight-card">
+            <div class="role-header">
+              <div>
+                <h3>Web Development Intern</h3>
+                <p class="company">StayIn Digital</p>
+              </div>
+              <span class="role-chip">Internship</span>
+            </div>
+            <ul class="bullet-list">
+              <li>Developed a functional e-commerce website with an Admin Panel using HTML, CSS, JavaScript, and Flask.</li>
+              <li>Built responsive front-end interfaces and Flask backend functionality, integrating application components smoothly.</li>
+            </ul>
+            <div class="mini-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Flask</span><span>Admin Panel</span></div>
+          </div>
+        </article>
+
+        <article class="timeline-item reveal" data-delay="1">
+          <div class="timeline-date">FEB 2025</div>
+          <div class="timeline-card spotlight-card">
+            <div class="role-header">
+              <div>
+                <h3>Intern, Enterprise Automation Group</h3>
+                <p class="company">Data Patterns</p>
+              </div>
+              <span class="role-chip teal">Automation</span>
+            </div>
+            <ul class="bullet-list">
+              <li>Developed a File Upload Management System using PHPMaker with features for efficient file upload and data management.</li>
+              <li>Worked with MySQL and SQL for reliable database integration and structured data handling.</li>
+            </ul>
+            <div class="mini-tags"><span>PHPMaker</span><span>MySQL</span><span>SQL</span><span>Data Management</span></div>
+          </div>
+        </article>
+
+        <article class="timeline-item reveal" data-delay="2">
+          <div class="timeline-date">JUL – DEC 2024</div>
+          <div class="timeline-card spotlight-card">
+            <div class="role-header">
+              <div>
+                <h3>Assistant Content Creator</h3>
+                <p class="company">Evoulth Digital</p>
+              </div>
+              <span class="role-chip">Digital &amp; SEO</span>
+            </div>
+            <ul class="bullet-list">
+              <li>Created and managed digital content for marketing and promotional activities; ran Google Ads campaigns.</li>
+              <li>Gained practical experience in content strategy, digital marketing, SEO, and online promotion.</li>
+            </ul>
+            <div class="mini-tags"><span>Google Ads</span><span>SEO</span><span>Content Strategy</span><span>Digital Marketing</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Education & Certifications Section -->
+    <section class="section education" id="education">
+      <div class="section-heading reveal">
+        <p class="eyebrow">05 · EDUCATION &amp; CREDENTIALS</p>
+        <h2>Academic foundation &amp; certifications</h2>
+      </div>
+
+      <div class="education-grid">
+        <article class="education-card spotlight-card reveal">
+          <div class="edu-top">
+            <span class="edu-year">2023 – 2027</span>
+            <span class="edu-score">GPA: 9.0</span>
+          </div>
+          <h3>B.Tech, Artificial Intelligence and Data Science</h3>
+          <p class="edu-school">Mohamed Sathak A J College of Engineering (MSAJCE)</p>
+          <div class="edu-progress-wrap">
+            <div class="edu-progress-label">
+              <span>Degree progress</span>
+              <span>Expected 2027</span>
+            </div>
+            <div class="edu-progress-bar"><span data-width="75"></span></div>
+          </div>
+        </article>
+
+        <article class="education-card spotlight-card reveal" data-delay="1">
+          <div class="edu-top">
+            <span class="edu-year">2023</span>
+            <span class="edu-score teal">88%</span>
+          </div>
+          <h3>HSC (12th Standard)</h3>
+          <p class="edu-school">Adarsh Vidyalaya Mat. Hr. Sec. School</p>
+          <div class="edu-progress-wrap">
+            <div class="edu-progress-label">
+              <span>Academic achievement</span>
+              <span>Completed</span>
+            </div>
+            <div class="edu-progress-bar teal"><span data-width="88"></span></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Certifications -->
+      <div class="certs-block reveal">
+        <div class="certs-header">
+          <div>
+            <h3>Training &amp; Certifications</h3>
+            <p class="section-lead compact">Continuous learning across AI, Machine Learning, Data Analytics, and Full-Stack Engineering.</p>
+          </div>
+          <div class="filter-bar compact" role="tablist" aria-label="Filter certifications">
+            <button class="filter-btn active" role="tab" aria-selected="true" data-cert-filter="all">All (7)</button>
+            <button class="filter-btn" role="tab" aria-selected="false" data-cert-filter="ai">AI &amp; ML</button>
+            <button class="filter-btn" role="tab" aria-selected="false" data-cert-filter="data">Data Analytics</button>
+            <button class="filter-btn" role="tab" aria-selected="false" data-cert-filter="dev">Programming</button>
+          </div>
+        </div>
+
+        <div class="cert-grid" id="certGrid">
+          <article class="cert-card spotlight-card" data-cert-cat="ai">
+            <span class="cert-issuer">TNSIF</span>
+            <h4>AI and Machine Learning</h4>
+            <span class="cert-tag">AI &amp; ML</span>
+          </article>
+          <article class="cert-card spotlight-card" data-cert-cat="data">
+            <span class="cert-issuer">Infosys Springboard</span>
+            <h4>Data Analytics</h4>
+            <span class="cert-tag teal">Data</span>
+          </article>
+          <article class="cert-card spotlight-card" data-cert-cat="ai">
+            <span class="cert-issuer">Business Toys School</span>
+            <h4>AI and Generative AI</h4>
+            <span class="cert-tag">GenAI</span>
+          </article>
+          <article class="cert-card spotlight-card" data-cert-cat="ai">
+            <span class="cert-issuer">MSME</span>
+            <h4>AI and ML</h4>
+            <span class="cert-tag">AI &amp; ML</span>
+          </article>
+          <article class="cert-card spotlight-card" data-cert-cat="data ai">
+            <span class="cert-issuer">IAHV TekStac</span>
+            <h4>Data Analytics and AI Transforming</h4>
+            <span class="cert-tag teal">Data &amp; AI</span>
+          </article>
+          <article class="cert-card spotlight-card" data-cert-cat="dev">
+            <span class="cert-issuer">IBM</span>
+            <h4>Introduction to Python</h4>
+            <span class="cert-tag">Python</span>
+          </article>
+          <article class="cert-card spotlight-card" data-cert-cat="dev">
+            <span class="cert-issuer">IBM</span>
+            <h4>Java Full Stack</h4>
+            <span class="cert-tag">Full Stack</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+      <div class="contact spotlight-card reveal">
+        <div class="orb contact-orb-1" aria-hidden="true"></div>
+        <div class="orb contact-orb-2" aria-hidden="true"></div>
+
+        <p class="eyebrow">06 · LET'S CONNECT</p>
+        <h2>Have an opportunity or a <span class="gradient-text">project in mind?</span></h2>
+        <p class="contact-lead">
+          I'm actively seeking AI/ML Engineer internships, entry-level roles, and exciting collaborations in data science and full-stack development.
+        </p>
+
+        <div class="contact-actions">
+          <a class="button primary magnetic" href="mailto:shareennishath02@gmail.com">
+            <span>shareennishath02@gmail.com ↗</span>
+          </a>
+          <button type="button" class="button secondary" data-copy="shareennishath02@gmail.com" data-label="Email copied to clipboard!">Copy Email</button>
+          <button type="button" class="button ghost" data-copy="+91 9080487411" data-label="Phone number copied!">Copy Phone</button>
+        </div>
+
+        <form class="quick-form" id="contactForm" novalidate>
+          <div class="form-row">
+            <input type="text" id="senderName" name="name" placeholder="Your name" required aria-label="Your name">
+            <input type="email" id="senderEmail" name="email" placeholder="Your email" required aria-label="Your email">
+          </div>
+          <textarea id="senderMessage" name="message" rows="3" placeholder="Tell me about the role, project, or idea..." required aria-label="Your message"></textarea>
+          <button type="submit" class="button primary form-submit">
+            <span>Draft Message via Email</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </form>
+
+        <div class="contact-links">
           <a href="https://github.com/shareen-nishath" target="_blank" rel="noreferrer">GitHub ↗</a>
           <a href="https://www.linkedin.com/in/shareen-nishath-4a4559222/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-          <a href="mailto:shareennishath02@gmail.com">Email ↗</a>
+          <a href="resume.html">View Resume ↗</a>
+          <a href="tel:+919080487411">+91 9080487411</a>
         </div>
       </div>
-      <div class="hero-card">
-        <div class="orb orb-one"></div><div class="orb orb-two"></div>
-        <div class="profile-mark">SN</div>
-        <p class="card-label">CURRENT FOCUS</p>
-        <h3>AI · Machine Learning · Web Development</h3>
-        <div class="mini-tags"><span>Python</span><span>SQL</span><span>FastAPI</span><span>React</span></div>
-        <p class="card-note">Learning, building and improving — one project at a time.</p>
-      </div>
-    </section>
-
-    <section class="section about" id="about">
-      <div class="section-heading"><p class="eyebrow">A LITTLE ABOUT ME</p><h2>Curious mind. Practical builder.</h2></div>
-      <div class="about-grid">
-        <p class="large-copy">I’m pursuing a B.Tech in Artificial Intelligence and Data Science at Mohamed Sathak A J College of Engineering, with a strong interest in applying technology to real-world problems.</p>
-        <div class="fact-card"><span>2023–2027</span><p>B.Tech, Artificial Intelligence & Data Science</p></div>
-        <div class="fact-card"><span>9.0 CGPA</span><p>Current academic performance</p></div>
-      </div>
-    </section>
-
-    <section class="section" id="skills">
-      <div class="section-heading"><p class="eyebrow">WHAT I WORK WITH</p><h2>Skills & technologies</h2></div>
-      <div class="skill-grid">
-        <article class="skill-card"><h3>Programming</h3><p>Python · SQL · JavaScript · Java · HTML · CSS</p></article>
-        <article class="skill-card"><h3>AI & Data</h3><p>Machine Learning · Generative AI · Data Analysis · Predictive Modeling · Data Visualization</p></article>
-        <article class="skill-card"><h3>Frameworks</h3><p>FastAPI · Streamlit · Flask · React.js · Tailwind CSS</p></article>
-        <article class="skill-card"><h3>Backend & Tools</h3><p>REST APIs · JWT Authentication · Strapi · MySQL · SQLite · Git · GitHub</p></article>
-      </div>
-    </section>
-
-    <section class="section projects" id="projects">
-      <div class="section-heading"><p class="eyebrow">SELECTED WORK</p><h2>Projects I've built</h2></div>
-      <div class="project-grid">
-        <article class="project-card featured">
-          <div class="project-top"><span class="project-number">01 / MACHINE LEARNING</span><span class="project-icon">↗</span></div>
-          <h3>Loan Approval Predictor</h3>
-          <p>A machine learning application that predicts loan approval eligibility from applicant information. Built a model in Python, served predictions through FastAPI REST endpoints and created an interactive Streamlit interface.</p>
-          <div class="tags"><span>Python</span><span>Machine Learning</span><span>FastAPI</span><span>Streamlit</span></div>
-          <a href="https://github.com/shareen-nishath/loan_approval_predictor" target="_blank" rel="noreferrer">View project on GitHub ↗</a>
-        </article>
-        <article class="project-card">
-          <div class="project-top"><span class="project-number">02 / WEB DEVELOPMENT</span><span class="project-icon">↗</span></div>
-          <h3>E-Commerce Web Application</h3>
-          <p>A responsive e-commerce application using React and Tailwind CSS, with Strapi as a headless CMS, Axios for API integration and JWT-based authentication.</p>
-          <div class="tags"><span>React.js</span><span>Tailwind CSS</span><span>Strapi</span><span>SQLite</span></div>
-          <a href="https://github.com/shareen-nishath/ecommerce-flask" target="_blank" rel="noreferrer">View related work on GitHub ↗</a>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="experience">
-      <div class="section-heading"><p class="eyebrow">WHERE I'VE LEARNED</p><h2>Internship experience</h2></div>
-      <div class="timeline">
-        <article><div class="timeline-date">JUL 2025</div><div><h3>Web Development Intern · StayIn Digital</h3><p>Developed an e-commerce website with an admin panel using HTML, CSS, JavaScript and Flask. Worked on responsive interfaces and backend functionality.</p></div></article>
-        <article><div class="timeline-date">FEB 2025</div><div><h3>Intern, Enterprise Automation Group · Data Patterns</h3><p>Developed a File Upload Management System using PHPMaker and worked with MySQL for database integration and data handling.</p></div></article>
-        <article><div class="timeline-date">JUL–DEC 2024</div><div><h3>Assistant Content Creator · Evoulth Digital</h3><p>Supported digital content, SEO and promotional activities, gaining experience in content strategy and online promotion.</p></div></article>
-      </div>
-    </section>
-
-    <section class="section education">
-      <div class="section-heading"><p class="eyebrow">LEARNING NEVER STOPS</p><h2>Education & training</h2></div>
-      <div class="education-grid">
-        <div class="education-card"><h3>B.Tech — Artificial Intelligence and Data Science</h3><p>Mohamed Sathak A J College of Engineering · 2023–2027</p></div>
-        <div class="education-card"><h3>Training & certifications</h3><p>Python — IBM · AI & Machine Learning — TNSIF / MSME · Data Analytics — Infosys Springboard · AI & Generative AI — Business Toys School · Java Full Stack — IBM</p></div>
-      </div>
-    </section>
-
-    <section class="section contact" id="contact">
-      <p class="eyebrow">LET'S CONNECT</p>
-      <h2>Have an opportunity or a project in mind?</h2>
-      <p>I'm always open to learning, collaborating and discussing opportunities in AI/ML and software development.</p>
-      <a class="button primary" href="mailto:shareennishath02@gmail.com">shareennishath02@gmail.com ↗</a>
-      <div class="contact-links"><a href="https://github.com/shareen-nishath" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.linkedin.com/in/shareen-nishath-4a4559222/" target="_blank" rel="noreferrer">LinkedIn</a></div>
     </section>
   </main>
-  <footer>© 2026 Shareen Nishath · Designed with curiosity and care.</footer>
+
+  <footer>
+    <div class="footer-inner">
+      <p>© 2026 <strong>Shareen Nishath S</strong> · Triplicane, Chennai · Built with curiosity, precision &amp; code.</p>
+      <a href="#home" class="footer-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Back to top circular progress button -->
+  <button class="back-to-top" id="backToTop" aria-label="Scroll back to top">
+    <svg class="ring-svg" viewBox="0 0 44 44" aria-hidden="true">
+      <circle class="ring-bg" cx="22" cy="22" r="19"/>
+      <circle class="ring-fill" id="ringFill" cx="22" cy="22" r="19"/>
+    </svg>
+    <span class="arrow">↑</span>
+  </button>
+
+  <!-- Project Case Study Modal -->
+  <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">✕</button>
+      <p class="eyebrow" id="modalEyebrow"></p>
+      <h3 id="modalTitle"></h3>
+      <p class="modal-desc" id="modalDesc"></p>
+
+      <div class="modal-section">
+        <h4>Architecture Flow</h4>
+        <div class="arch-flow" id="modalArch"></div>
+      </div>
+
+      <div class="modal-section">
+        <h4>Key Highlights</h4>
+        <ul class="bullet-list" id="modalBullets"></ul>
+      </div>
+
+      <div class="modal-section">
+        <h4>Tech Stack</h4>
+        <div class="tags" id="modalTags"></div>
+      </div>
+
+      <div class="modal-footer">
+        <a id="modalLink" class="button primary" href="#" target="_blank" rel="noreferrer">View on GitHub ↗</a>
+        <button type="button" class="button secondary" id="modalDone">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
 </body>
 </html>

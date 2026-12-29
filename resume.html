@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume — Shareen Nishath S | AI ML Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1020;
+      --paper: #121a30;
+      --header-bg: linear-gradient(135deg, #1b2442, #17152f);
+      --accent: #9c8cff;
+      --teal: #5cc3d1;
+      --text: #edf1fb;
+      --muted: #b9c2d7;
+      --subtle: #96a2bf;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    body.light-mode {
+      --bg: #eef2f7;
+      --paper: #ffffff;
+      --header-bg: #172842;
+      --accent: #1d6f8a;
+      --teal: #2f9fae;
+      --text: #1c2434;
+      --muted: #334155;
+      --subtle: #516079;
+      --border: #d5dce6;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", system-ui, sans-serif;
+      line-height: 1.5;
+      padding-bottom: 48px;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px max(5vw, 20px);
+      background: rgba(11, 16, 32, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    body.light-mode .toolbar {
+      background: rgba(255, 255, 255, 0.92);
+      border-bottom-color: #d5dce6;
+    }
+    .toolbar-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font: 600 13px "DM Sans", sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    body.light-mode .btn {
+      background: #f4f7fb;
+      color: #172842;
+      border-color: #cbd5e1;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .btn-primary {
+      background: linear-gradient(135deg, #8e7cf6, #a392ff);
+      color: #101126 !important;
+      border-color: transparent;
+    }
+
+    .sheet {
+      max-width: 840px;
+      margin: 28px auto 0;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.35);
+      animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sheet-header {
+      background: var(--header-bg);
+      color: #edf1fb;
+      padding: 34px 40px 26px;
+      border-bottom: 4px solid var(--teal);
+    }
+    .sheet-header h1 {
+      font: 700 32px/1.1 "Space Grotesk", sans-serif;
+      letter-spacing: -0.6px;
+      margin: 0 0 6px;
+    }
+    .subtitle {
+      font-size: 16px;
+      font-weight: 500;
+      color: #a9d9e4;
+      margin: 0 0 14px;
+    }
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 12.5px;
+      color: #d9e2f2;
+    }
+    .contact-bar a {
+      color: #d9e2f2;
+      text-decoration: none;
+    }
+    .contact-bar a:hover { text-decoration: underline; }
+    .dot { color: var(--teal); }
+
+    .sheet-body {
+      padding: 26px 40px 36px;
+    }
+    section {
+      margin-bottom: 20px;
+    }
+    section:last-child { margin-bottom: 0; }
+
+    h2 {
+      font: 700 12.5px "Space Grotesk", sans-serif;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--text);
+      border-bottom: 1.5px solid var(--accent);
+      padding-bottom: 4px;
+      margin: 0 0 10px;
+    }
+
+    p { margin: 0 0 6px; font-size: 13.5px; color: var(--muted); }
+
+    .skills-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .skills-table td {
+      padding: 4px 0;
+      vertical-align: top;
+      color: var(--muted);
+    }
+    .skills-table td:first-child {
+      width: 145px;
+      font-weight: 700;
+      color: var(--text);
+      padding-right: 12px;
+    }
+
+    .entry {
+      margin-bottom: 13px;
+    }
+    .entry:last-child { margin-bottom: 0; }
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .entry-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .entry-title span {
+      font-weight: 600;
+      color: var(--teal);
+    }
+    body.light-mode .entry-title span { color: #1d6f8a; }
+    .entry-date {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      color: var(--subtle);
+      font-style: italic;
+    }
+    ul {
+      margin: 5px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    li { margin-bottom: 3px; }
+    .cert-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 18px;
+      padding-left: 18px;
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      .sheet { margin: 16px 12px 0; }
+      .sheet-header, .sheet-body { padding: 24px 20px; }
+      .skills-table td:first-child { width: 110px; }
+      .cert-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Crisp Single-Page A4 Print Styles */
+    @media print {
+      @page { size: A4; margin: 0; }
+      body {
+        background: #ffffff !important;
+        color: #1c2434 !important;
+        padding: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .toolbar { display: none !important; }
+      .sheet {
+        max-width: none;
+        margin: 0;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        background: #ffffff !important;
+        animation: none;
+      }
+      .sheet-header {
+        background: #172842 !important;
+        color: #ffffff !important;
+        padding: 20px 30px 16px;
+        border-bottom: 3.5px solid #2f9fae !important;
+      }
+      .sheet-header h1 { font-size: 25px; }
+      .subtitle { font-size: 13px; margin-bottom: 8px; }
+      .contact-bar { font-size: 10.5px; color: #e2e8f0 !important; }
+      .contact-bar a { color: #e2e8f0 !important; }
+      .sheet-body { padding: 14px 30px 16px; }
+      section { margin-bottom: 12px; }
+      h2 {
+        font-size: 11px;
+        color: #172842 !important;
+        border-bottom: 1.5px solid #172842 !important;
+        margin-bottom: 6px;
+      }
+      p, ul, .skills-table, .cert-grid { font-size: 10.5px; color: #2c374b !important; }
+      .skills-table td, .skills-table td:first-child { padding: 2px 0; color: #2c374b !important; }
+      .skills-table td:first-child { color: #172842 !important; width: 120px; }
+      .entry { margin-bottom: 8px; }
+      .entry-title { font-size: 11px; color: #172842 !important; }
+      .entry-title span { color: #1d6f8a !important; }
+      .entry-date { font-size: 9.8px; color: #475569 !important; }
+      li { margin-bottom: 1.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a class="btn" href="index.html">← Back to Portfolio</a>
+    <div class="toolbar-group">
+      <button class="btn" id="themeToggle" type="button">☀ Light / Print Preview</button>
+      <button class="btn btn-primary" type="button" onclick="window.print()">Download / Print PDF</button>
+    </div>
+  </div>
+
+  <article class="sheet">
+    <header class="sheet-header">
+      <h1>SHAREEN NISHATH S</h1>
+      <p class="subtitle">AI ML Engineer</p>
+      <div class="contact-bar">
+        <span>Triplicane, Chennai</span><span class="dot">|</span>
+        <a href="tel:+919080487411">+91 9080487411</a><span class="dot">|</span>
+        <a href="mailto:shareennishath02@gmail.com">shareennishath02@gmail.com</a><span class="dot">|</span>
+        <a href="https://www.linkedin.com/in/shareen-nishath-4a4559222/" target="_blank" rel="noreferrer">LinkedIn: Shareen Nishath</a><span class="dot">|</span>
+        <a href="https://github.com/shareen-nishath" target="_blank" rel="noreferrer">GitHub: shareen-nishath</a>
+      </div>
+    </header>
+
+    <div class="sheet-body">
+      <section>
+        <h2>Professional Summary</h2>
+        <p>Results-driven AI and Data Science student (B.Tech, expected 2027) with hands-on experience in Python, SQL, Machine Learning, Data Analysis, Generative AI, and Web Development through academic projects, internships, and industry training. Skilled in building machine learning models, deploying them with Streamlit and FastAPI, and developing responsive full-stack applications. Seeking an AI/ML Engineer role to deliver data-driven solutions.</p>
+      </section>
+
+      <section>
+        <h2>Technical Skills</h2>
+        <table class="skills-table">
+          <tr><td>Programming</td><td>Python, SQL, JavaScript, Java, HTML, CSS</td></tr>
+          <tr><td>AI / ML / Data</td><td>Machine Learning, Artificial Intelligence, Generative AI, Data Analysis, Data Analytics, Data Visualization, Predictive Modeling</td></tr>
+          <tr><td>Frameworks</td><td>FastAPI, Streamlit, Flask, React.js, Tailwind CSS, Axios</td></tr>
+          <tr><td>Backend &amp; APIs</td><td>REST API Integration, JWT Authentication, Strapi (Headless CMS)</td></tr>
+          <tr><td>Databases</td><td>MySQL, SQLite, SQL &amp; Database Management</td></tr>
+          <tr><td>Tools</td><td>Git, GitHub, PHPMaker, Google Ads, SEO, Content Strategy</td></tr>
+        </table>
+      </section>
+
+      <section>
+        <h2>Projects</h2>
+        <div class="entry">
+          <div class="entry-head">
+            <div class="entry-title">Loan Approval Predictor &nbsp;|&nbsp; <span>Python, Streamlit, FastAPI, Machine Learning</span></div>
+          </div>
+          <ul>
+            <li>Developed an AI/ML-based system in Python that predicts loan approval eligibility from applicant financial and personal data.</li>
+            <li>Built and trained a machine learning classification model; served predictions through a FastAPI backend with REST endpoints.</li>
+            <li>Designed an interactive Streamlit interface for entering applicant details and viewing predictions in real time.</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <div class="entry-title">E-Commerce Web Application &nbsp;|&nbsp; <span>React.js, Tailwind CSS, Strapi, SQLite</span></div>
+          </div>
+          <ul>
+            <li>Developed a responsive e-commerce web app using React.js, JavaScript, HTML, CSS, and Tailwind CSS.</li>
+            <li>Integrated Strapi CMS as a headless backend and used Axios for REST API integration to display dynamic product data.</li>
+            <li>Worked with JWT authentication and SQLite for backend data handling and user authentication.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Internship Experience</h2>
+        <div class="entry">
+          <div class="entry-head">
+            <div class="entry-title">Web Development Intern &nbsp;|&nbsp; <span>StayIn Digital</span></div>
+            <div class="entry-date">July 2025</div>
+          </div>
+          <ul>
+            <li>Developed a functional e-commerce website with an Admin Panel using HTML, CSS, JavaScript, and Flask.</li>
+            <li>Built responsive front-end interfaces and Flask backend functionality, integrating application components.</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <div class="entry-title">Intern, Enterprise Automation Group &nbsp;|&nbsp; <span>Data Patterns</span></div>
+            <div class="entry-date">February 2025</div>
+          </div>
+          <ul>
+            <li>Developed a File Upload Management System using PHPMaker with features for efficient file upload and data management.</li>
+            <li>Worked with MySQL and SQL for database integration and data handling.</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <div class="entry-title">Assistant Content Creator &nbsp;|&nbsp; <span>Evoulth Digital</span></div>
+            <div class="entry-date">July 2024 – December 2024</div>
+          </div>
+          <ul>
+            <li>Created and managed digital content for marketing and promotional activities; ran Google Ads campaigns.</li>
+            <li>Gained practical experience in content strategy, digital marketing, SEO, and online promotion.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Education</h2>
+        <div class="entry">
+          <div class="entry-head">
+            <div class="entry-title">B.Tech, Artificial Intelligence and Data Science &nbsp;|&nbsp; <span>MSAJCE &nbsp;|&nbsp; GPA: 9.0</span></div>
+            <div class="entry-date">2023 – 2027</div>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <div class="entry-title">HSC (12th Std) &nbsp;|&nbsp; <span>Adarsh Vidyalaya Mat. Hr. Sec. School &nbsp;|&nbsp; 88%</span></div>
+            <div class="entry-date">2023</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Training &amp; Certifications</h2>
+        <ul class="cert-grid">
+          <li>AI and Machine Learning — TNSIF</li>
+          <li>Data Analytics — Infosys Springboard</li>
+          <li>AI and Generative AI — Business Toys School</li>
+          <li>AI and ML — MSME</li>
+          <li>Data Analytics and AI Transforming — IAHV TekStac</li>
+          <li>Introduction to Python — IBM</li>
+          <li>Java Full Stack — IBM</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Languages</h2>
+        <p>English, Tamil, Urdu, Hindi</p>
+      </section>
+    </div>
+  </article>
+
+  <script>
+    const btn = document.getElementById("themeToggle");
+    btn.addEventListener("click", () => {
+      const isLight = document.body.classList.toggle("light-mode");
+      btn.textContent = isLight ? "☾ Dark Theme View" : "☀ Light / Print Preview";
+    });
+  </script>
+</body>
+</html>
