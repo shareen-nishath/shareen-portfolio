@@ -20,10 +20,13 @@ Built with pure **HTML5, CSS3, and vanilla JavaScript** — zero build step, fas
   - Animated count-up KPIs, infinite tech marquee & scroll-linked experience timeline rail
 - **Full Resume Showcase:**
   - **About & Snapshot:** Academic summary, KPI bento grid, location & languages spoken
-  - **Technical Skills:** 6 filterable categories (`Programming`, `AI / ML / Data`, `Frameworks`, `Backend & APIs`, `Databases`, `Tools & Digital`)
-  - **Projects:** Animated previews and an interactive **Case Study Modal** with architecture flows for *Loan Approval Predictor* and *E-Commerce Web Application*
+  - **Technical Skills:** 6 filterable categories (`Programming`, `AI / ML / Vision`, `Data Analysis`, `Frameworks`, `Backend & Databases`, `Tools`)
+  - **Projects:** Filterable showcase with custom visual thumbnails and an interactive **Case Study Modal** (architecture flow + details) for:
+    - *Multi-Object Tracking & Counting System (MOT Counter)* — Python, YOLOv8, ByteTrack, OpenCV, Streamlit
+    - *Loan Approval Predictor* — Python, Pandas, Scikit-learn, FastAPI, Streamlit
+    - *E-Commerce Web Application* — React.js, Tailwind CSS, Strapi, SQLite
   - **Experience:** Internship timeline for *StayIn Digital*, *Data Patterns*, and *Evoulth Digital*
-  - **Education & Certifications:** B.Tech (9.0 GPA), HSC (88%), and 7 filterable certifications
+  - **Education & Certifications:** B.Tech (9.0 GPA), HSC (88%), and a dedicated **Certifications Gallery** featuring 6 digitally enhanced certificates with a click-to-view lightbox viewer (Prev/Next navigation & full-size view) plus pending status for Business Toys School (*AI and Generative AI*)
   - **Interactive Printable Resume (`resume.html`):** Dark/Light print preview toggle with single-page A4 Print-to-PDF layout
 - **Mobile Responsive:** Optimized for phones (`320px+`), tablets, and notched devices with a slide-out drawer, swipeable filter tabs, compact `2×2` stats grid, iOS safe-area insets, and `16px` form inputs.
 - **Zero-Backend Contact:** One-click email copy with toast notification and a `mailto:` quick message composer.
@@ -35,6 +38,8 @@ shareen-portfolio/
 ├── style.css     # Theme, animations & responsive styles
 ├── script.js     # Interactivity, canvas, filters, modal & copy helpers
 ├── resume.html   # Interactive web resume with A4 print/PDF support
+├── assets/       # Custom project visuals & enhanced certificates/
+│   └── certificates/
 └── README.md     # Project documentation
 ```
 

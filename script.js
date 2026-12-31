@@ -217,9 +217,9 @@
   if (typewriterEl && !prefersReducedMotion) {
     const roles = [
       "AI & ML Engineer",
-      "Data Science Builder",
-      "Full-Stack Web Developer",
-      "Generative AI Enthusiast"
+      "Computer Vision Builder",
+      "AI Full-Stack Developer",
+      "Data Analyst"
     ];
     let roleIdx = 0;
     let charIdx = roles[0].length;
@@ -378,35 +378,56 @@
   };
 
   bindFilter("[data-skill-filter]", "#skillGrid .skill-card", "skillFilter", "category");
+  bindFilter("[data-project-filter]", "#projectGrid .project-card", "projectFilter", "projectCat");
   bindFilter("[data-cert-filter]", "#certGrid .cert-card", "certFilter", "certCat");
 
   /* ------------------------------------------------------------------------
      9. Project Case Study Modal
      ------------------------------------------------------------------------ */
   const projectData = {
-    loan: {
-      eyebrow: "01 / MACHINE LEARNING CASE STUDY",
-      title: "Loan Approval Predictor",
-      desc: "An end-to-end AI/ML application designed to evaluate loan approval eligibility from applicant financial and personal information, combining Python model training with FastAPI deployment and an interactive Streamlit UI.",
-      arch: ["Applicant Input (Streamlit)", "FastAPI REST Endpoint", "ML Classification Model", "Real-Time Eligibility Result"],
+    mot: {
+      eyebrow: "01 / COMPUTER VISION CASE STUDY",
+      title: "Multi-Object Tracking & Counting System (MOT Counter)",
+      image: "assets/project-mot-counter.jpg",
+      imageAlt: "Multi-Object Tracking and Vehicle Counting System visual showing YOLOv8 bounding boxes and IN/OUT line-crossing counting",
+      desc: "An end-to-end computer vision vehicle counting pipeline powered by YOLOv8 detection and ByteTrack multi-object tracking, validated against manual counts and wrapped in an interactive Streamlit analytics dashboard.",
+      arch: ["Video Frames (OpenCV)", "YOLOv8 Detection", "ByteTrack Unique IDs", "Line-Crossing IN / OUT", "Streamlit Dashboard"],
       bullets: [
-        "Developed an AI/ML-based system in Python that predicts loan approval eligibility from applicant financial and personal data.",
-        "Built and trained a machine learning classification model; served predictions through a FastAPI backend with REST endpoints.",
-        "Designed an interactive Streamlit interface for entering applicant details and viewing predictions in real time."
+        "Developed a YOLOv8 and ByteTrack vehicle counting pipeline, tested against manual counts.",
+        "Implemented unique ID tracking and line-crossing IN/OUT counting to prevent duplicate counts.",
+        "Built a Streamlit dashboard with metrics, annotated video, downloadable reports and evaluation visuals."
       ],
-      tags: ["Python", "Machine Learning", "FastAPI", "Streamlit", "REST API"],
+      tags: ["Python", "YOLOv8", "ByteTrack", "OpenCV", "Streamlit"],
+      link: "https://github.com/shareen-nishath/multi-object-tracking-counting",
+      linkText: "View Repository on GitHub ↗"
+    },
+    loan: {
+      eyebrow: "02 / MACHINE LEARNING CASE STUDY",
+      title: "Loan Approval Predictor",
+      image: "assets/project-loan-predictor.jpg",
+      imageAlt: "Loan Approval Predictor analytics visual showing Logistic Regression curve and confidence gauge",
+      desc: "An end-to-end AI/ML application trained with Logistic Regression, Pandas, and Scikit-learn to evaluate loan approval eligibility from applicant financial and personal information, served through FastAPI and Streamlit.",
+      arch: ["Applicant Input (Streamlit)", "FastAPI REST Endpoint", "Logistic Regression Model", "Real-Time Eligibility Result"],
+      bullets: [
+        "Trained a Logistic Regression model to predict loan approval from applicant financial and personal data.",
+        "Served model predictions through a FastAPI backend with REST endpoints.",
+        "Designed an interactive Streamlit interface for entering applicant details and viewing results in real time."
+      ],
+      tags: ["Python", "Pandas", "Scikit-learn", "FastAPI", "Streamlit"],
       link: "https://github.com/shareen-nishath/loan_approval_predictor",
       linkText: "View Repository on GitHub ↗"
     },
     ecommerce: {
-      eyebrow: "02 / FULL-STACK WEB CASE STUDY",
+      eyebrow: "03 / FULL-STACK WEB CASE STUDY",
       title: "E-Commerce Web Application",
-      desc: "A responsive full-stack storefront built with React.js and Tailwind CSS, backed by Strapi headless CMS, Axios REST API integration, JWT-based user authentication, and SQLite persistence.",
+      image: "assets/project-ecommerce.jpg",
+      imageAlt: "E-Commerce Web Application showcase visual featuring React storefront mockup and Strapi headless CMS flow",
+      desc: "A responsive full-stack storefront built with React.js and Tailwind CSS, backed by headless Strapi CMS, Axios REST API integration, JWT-based user authentication, and SQLite persistence.",
       arch: ["React.js + Tailwind UI", "Axios REST Client", "JWT Auth + Strapi CMS", "SQLite Database"],
       bullets: [
-        "Developed a responsive e-commerce web app using React.js, JavaScript, HTML, CSS, and Tailwind CSS.",
-        "Integrated Strapi CMS as a headless backend and used Axios for REST API integration to display dynamic product data.",
-        "Worked with JWT authentication and SQLite for backend data handling and user authentication."
+        "Developed a responsive e-commerce web app using React.js, JavaScript, HTML, CSS and Tailwind CSS.",
+        "Integrated headless Strapi CMS and used Axios REST APIs to display dynamic product data.",
+        "Worked with JWT authentication and SQLite for user authentication and backend data handling."
       ],
       tags: ["React.js", "Tailwind CSS", "Strapi CMS", "Axios", "JWT Auth", "SQLite"],
       link: "https://github.com/shareen-nishath/ecommerce-flask",
@@ -415,6 +436,7 @@
   };
 
   const modal = document.getElementById("projectModal");
+  const modalImage = document.getElementById("modalImage");
   const modalEyebrow = document.getElementById("modalEyebrow");
   const modalTitle = document.getElementById("modalTitle");
   const modalDesc = document.getElementById("modalDesc");
@@ -431,6 +453,10 @@
     if (!data || !modal) return;
     lastFocused = document.activeElement;
 
+    if (modalImage) {
+      modalImage.src = data.image;
+      modalImage.alt = data.imageAlt;
+    }
     modalEyebrow.textContent = data.eyebrow;
     modalTitle.textContent = data.title;
     modalDesc.textContent = data.desc;
@@ -472,9 +498,131 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       closeModal();
+      closeCertModal();
       setDrawer(false);
+    } else if (certModal && certModal.classList.contains("open")) {
+      if (e.key === "ArrowRight") stepCert(1);
+      if (e.key === "ArrowLeft") stepCert(-1);
     }
   });
+
+  /* ------------------------------------------------------------------------
+     9b. Certificate Lightbox Viewer Modal (Prev / Next / Verify / Zoom)
+     ------------------------------------------------------------------------ */
+  const certList = [
+    {
+      id: "tnsif",
+      issuer: "ACCENTURE × TNS INDIA FOUNDATION",
+      title: "Artificial Intelligence and Machine Learning (C2TC)",
+      meta: "Campus to Technical Careers Program (C2TC) · Certificate ID: T160300119 · Covers DSA, Python, Machine Learning, Deep Learning, NLP, Gen AI & Soft Skills.",
+      image: "assets/certificates/cert-tnsif-aiml.jpg",
+      alt: "Accenture and TNS India Foundation C2TC certificate in Artificial Intelligence and Machine Learning"
+    },
+    {
+      id: "infosys",
+      issuer: "INFOSYS SPRINGBOARD × ICT ACADEMY",
+      title: "Certificate Course on Data Analytics",
+      meta: "Completed 07 September 2026 – 01 October 2026 · Grade B · C.No: G-2026-G6047-0021 · Infosys Springboard Livelihood Program.",
+      image: "assets/certificates/cert-infosys-data-analytics.jpg",
+      alt: "Infosys Springboard Livelihood and ICT Academy Certificate of Recognition in Data Analytics"
+    },
+    {
+      id: "iahv",
+      issuer: "IAHV × TEKNOTURF",
+      title: "Data Analytics and AI Transformation",
+      meta: "Certificate of Internship · RDBMS & SQL (MySQL), Python Essentials, Data Processing (Pandas), EDA & Visualization, AI/ML for Data Analytics, GenAI Fundamentals & Capstone Project.",
+      image: "assets/certificates/cert-iahv-data-ai.jpg",
+      alt: "IAHV and TEKNOTURF Certificate of Internship in Data Analytics and AI Transformation"
+    },
+    {
+      id: "msme",
+      issuer: "MSME — TDC (PPDC), AGRA",
+      title: "Artificial Intelligence & Machine Learning",
+      meta: "Ministry of Micro, Small and Medium Enterprises, Govt. of India · 18–21 Feb 2025 · Reg. No: 213403 · No. PPDC/Trg./OSP/2024-25/22046.",
+      image: "assets/certificates/cert-msme-aiml.jpg",
+      alt: "MSME Technology Development Centre PPDC certificate in Artificial Intelligence and Machine Learning"
+    },
+    {
+      id: "ibm-java",
+      issuer: "IBM DEVELOPER SKILL NETWORK",
+      title: "Java Full Stack Developer Course",
+      meta: "Professional Certification Program from IBM · Certificate ID: JFS-HDS-8548 · Issued by IBM India Pvt Ltd.",
+      image: "assets/certificates/cert-ibm-java-fullstack.jpg",
+      alt: "IBM Developer Skill Network certificate for Java Full Stack Developer Course"
+    },
+    {
+      id: "ibm-python",
+      issuer: "IBM CAREER EDUCATION PROGRAM",
+      title: "Introduction to Python (CEPYT1IN)",
+      meta: "Issued March 14, 2024 · Certificate ID: 07954536a5e049ebbf047806199db82e · Powered by IBM Developer Skills Network.",
+      image: "assets/certificates/cert-ibm-python.jpg",
+      alt: "IBM Career Education Program certificate for Introduction to Python"
+    }
+  ];
+
+  const certModal = document.getElementById("certModal");
+  const certModalImage = document.getElementById("certModalImage");
+  const certModalIssuer = document.getElementById("certModalIssuer");
+  const certModalTitle = document.getElementById("certModalTitle");
+  const certModalMeta = document.getElementById("certModalMeta");
+  const certModalCounter = document.getElementById("certModalCounter");
+  const certFullLink = document.getElementById("certFullLink");
+  const certModalClose = document.getElementById("certModalClose");
+  const certModalDone = document.getElementById("certModalDone");
+  const certPrev = document.getElementById("certPrev");
+  const certNext = document.getElementById("certNext");
+  let currentCertIndex = 0;
+  let lastCertFocus = null;
+
+  const renderCertModal = (idx) => {
+    const item = certList[idx];
+    if (!item || !certModal) return;
+    currentCertIndex = idx;
+    certModalImage.src = item.image;
+    certModalImage.alt = item.alt;
+    certModalIssuer.textContent = item.issuer;
+    certModalTitle.textContent = item.title;
+    certModalMeta.textContent = item.meta;
+    certModalCounter.textContent = `${idx + 1} / ${certList.length}`;
+    certFullLink.href = item.image;
+  };
+
+  const openCertModal = (id) => {
+    const idx = certList.findIndex((c) => c.id === id);
+    if (idx === -1 || !certModal) return;
+    lastCertFocus = document.activeElement;
+    renderCertModal(idx);
+    certModal.classList.add("open");
+    certModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    certModalClose.focus();
+  };
+
+  const closeCertModal = () => {
+    if (!certModal || !certModal.classList.contains("open")) return;
+    certModal.classList.remove("open");
+    certModal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (lastCertFocus) lastCertFocus.focus();
+  };
+
+  const stepCert = (dir) => {
+    const next = (currentCertIndex + dir + certList.length) % certList.length;
+    renderCertModal(next);
+  };
+
+  document.querySelectorAll("[data-cert-id]").forEach((btn) => {
+    btn.addEventListener("click", () => openCertModal(btn.dataset.certId));
+  });
+  if (certModalClose) certModalClose.addEventListener("click", closeCertModal);
+  if (certModalDone) certModalDone.addEventListener("click", closeCertModal);
+  if (certPrev) certPrev.addEventListener("click", () => stepCert(-1));
+  if (certNext) certNext.addEventListener("click", () => stepCert(1));
+  if (certModal) {
+    certModal.addEventListener("click", (e) => {
+      if (e.target === certModal) closeCertModal();
+    });
+  }
 
   /* ------------------------------------------------------------------------
      10. One-Click Copy to Clipboard + Toast Notification
